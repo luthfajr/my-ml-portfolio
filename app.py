@@ -12,7 +12,7 @@ from sklearn.metrics import mean_absolute_error, r2_score, mean_squared_error
 
 # 1. Configure the Page
 st.set_page_config(
-    page_title="My Portfolio with Streamlit",
+    page_title="Luthfi's AI/ML Portfolio",
     page_icon="🚀",
     layout="wide"
 )
@@ -170,7 +170,8 @@ if st.session_state.selected_page == "About Me":
     
     # Contact Links
     st.subheader("Connect with Me")
-    st.write("🔗 [My LinkedIn Profile](https://www.linkedin.com/in/luthfifajrian)")
+    st.write("🔗 [LinkedIn](https://www.linkedin.com/in/luthfifajrian)")
+    st.write("🔗 [GitHub](https://github.com/luthfajr)")
     st.write("📧 luthfifajrian@gmail.com")
 
 # ----------------------------------------------------
@@ -557,7 +558,7 @@ elif st.session_state.selected_page == "Project 2":
     An unsupervised machine learning project that implements the **LRFMC Model**
     (Length, Recency, Frequency, Monetary, Discount) to analyze passenger value and behavior. This segmentation helps airlines identify VIP customers and tailor retention strategies.
 
-    - **Dataset:** [Air China Customer Segmentation Dataset](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data)
+    - **Dataset:** [Air China Customer Segmentation Dataset](https://github.com/luthfajr/my-ml-portfolio/blob/main/other_projects_data/project_2_segmentation/flight.csv)
     - **Model:** K-Means Clustering
     - **Key Features:** LRFMC Feature Engineering, Elbow Method optimization, and customer profiling based on loyalty tiers
     - **Tech Stack:** Python, Pandas, Scikit-Learn, Matplotlib/Seaborn
