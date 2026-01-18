@@ -813,7 +813,7 @@ elif st.session_state.selected_page == "Project 3":
     st.title("🗣️ Indonesian Sentiment Analysis (SMSA)")
     
     st.write("""
-    A Comparative Deep Learning study on the **IndoNLP SMSA** dataset. This project classifies Indonesian text into **Positive, Neutral, or Negative** sentiments.
+    A comparative deep learning study on the **IndoNLP SMSA** dataset. This project classifies Indonesian text into **Positive, Neutral, or Negative** sentiments.
     I experimented with three different text representation methods (**TF-IDF, GloVe, Word2Vec**) and performed hyperparameter tuning for each, resulting in 6 experimental trials.
     
     - **Dataset:** [IndoNLP SMSA](https://github.com/IndoNLP/indonlu) (Document Sentiment Prosa)
