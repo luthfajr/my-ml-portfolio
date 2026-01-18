@@ -816,7 +816,7 @@ elif st.session_state.selected_page == "Project 3":
     A comparative deep learning study on the **IndoNLP SMSA** dataset. This project classifies Indonesian text into **Positive, Neutral, or Negative** sentiments.
     I experimented with three different text representation methods (**TF-IDF, GloVe, Word2Vec**) and performed hyperparameter tuning for each, resulting in 6 experimental trials.
     
-    - **Dataset:** [IndoNLP SMSA](https://github.com/IndoNLP/indonlu) (Document Sentiment Prosa)
+    - **Dataset:** [IndoNLP SMSA](https://github.com/IndoNLP/indonlu/tree/master/dataset/smsa_doc-sentiment-prosa) (Document Sentiment Prosa)
     - **Classes:** Positive, Neutral, Negative
     - **Models Compared:** DNN with TF-IDF vs. GloVe vs. Word2Vec
     - **Tech Stack:** Python, TensorFlow/Keras, Scikit-Learn, Gensim
