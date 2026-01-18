@@ -83,7 +83,7 @@ if st.session_state.selected_page == "About Me":
                 data = f.read()
             return base64.b64encode(data).decode()
 
-        # Load your image
+        # Load image
         img_path = "./pict.jpg"
         img_base64 = get_base64_img(img_path)
 
@@ -140,7 +140,7 @@ if st.session_state.selected_page == "About Me":
         
     st.divider()
 
-    # 3-Column Layout for Skills (Looks very professional)
+    # 3-Column Layout for Skills
     st.subheader("Technical Expertise 💻")
     sk1, sk2, sk3 = st.columns(3)
     
@@ -387,9 +387,9 @@ elif st.session_state.selected_page == "Project 1":
                 fig2 = px.line(
                     lc_df, 
                     x='Training_Size', 
-                    y=["Training Error (MAE)", "Validation Error (MAE)"], # Ensure these match your CSV columns
+                    y=["Training Error (MAE)", "Validation Error (MAE)"],
                     labels={'value': 'MAE', 'Training_Size': 'Training Size'},
-                    color_discrete_sequence=['#5da5da', '#0072ff'] # Thematic blues
+                    color_discrete_sequence=['#5da5da', '#0072ff']
                 )
 
                 fig2.update_layout(
@@ -438,7 +438,7 @@ elif st.session_state.selected_page == "Project 1":
         st.subheader("2. Download Template")
         st.markdown("Download the template to ensure the format is correct. Your CSV must contain these exact **10 columns**.")
         
-        # Create a sample dictionary with the NEW 10 Features
+        # Create a sample dictionary with the 10 Features
         sample_data = {
             'OverallQual': [7, 5, 8],          # Quality 1-10
             'GrLivArea': [1710, 1262, 2300],   # Sq Ft
@@ -632,7 +632,6 @@ elif st.session_state.selected_page == "Project 2":
     with tab2:
         st.subheader("Modeling Results & Interpretations")
         
-        # 1. Methodology Statement
         st.info("""
         **Methodology:** The optimal number of clusters (**K=5**) was determined using the **Elbow Method** (analyzing Inertia & Distortion) 
         and validated via **Silhouette Score Analysis** to ensure distinct and cohesive groups.
@@ -645,59 +644,59 @@ elif st.session_state.selected_page == "Project 2":
         
         with col1:
             st.subheader("Cluster Visualization (PCA)")
-            # Replace with your actual file path
             st.image("./other_projects_data/project_2_segmentation/clustering_result.png", caption="2D Visualization of 5 Distinct Clusters")
             st.write("PCA reduction shows clear separation between the identified segments.")
 
         with col2:
             st.subheader("Customer Distribution")
-            # Replace with your actual file path
             st.image("./other_projects_data/project_2_segmentation/customer_per_cluster.png", caption="Percentage of Customers per Cluster")
             st.write("The customer base is fairly distributed, with Cluster 4 being the largest segment (~23%).")
 
         st.divider()
-
-        # 3. Row 2: Radar Chart (Full Width)
         st.subheader("Cluster Profiling (LRFMC)")
-        # Replace with your actual file path
-        st.image("./other_projects_data/project_2_segmentation/radar_chart.png", use_container_width=True)
-        
-        st.caption("Radar Chart showing the dominant characteristics (Centroids) of each cluster.")
+        # 3. Row 2: Radar Chart
+        col1, col2 = st.columns(2)
 
-        # 4. Concise Interpretation
-        with st.expander("💡 Interpretation of Clusters", expanded=True):
-            st.markdown("""
-            Based on the LRFMC metrics shown in the charts above, we can categorize the 5 clusters as follows:
+        with col1:
             
-            *   **Cluster 1 (Low-Value Infrequent Flyers):** 
-                *   **Characteristics:** Moderate frequency and mileage, but short membership history and low recency.
-                *   **Insight:** They contribute the least value compared to other groups.
+            st.image("./other_projects_data/project_2_segmentation/radar_chart.png", use_container_width=True)
             
-            *   **Cluster 2 (New & Low-Engagement):** 
-                *   **Characteristics:** **High Recency** (flew recently), but very low on all other metrics (Mileage, Frequency, Duration).
-                *   **Insight:** Likely new customers who just took their first flight.
-            
-            *   **Cluster 3 (High-Value Frequent Flyers):** 
-                *   **Characteristics:** **High Frequency (F) & Mileage (M)**.
-                *   **Insight:** These are your top revenue generators, though they haven't flown recently (Low R), posing a potential churn risk.
-            
-            *   **Cluster 4 (Established Loyal Members):** 
-                *   **Characteristics:** **Highest Membership Length (L)**.
-                *   **Insight:** Long-term members with consistent, average behavior across other metrics. The "Steady" base.
-            
-            *   **Cluster 5 (Discount-Seeking Recent Flyers):** 
-                *   **Characteristics:** **Highest Discount (C)** and High Recency (R).
-                *   **Insight:** Price-sensitive customers who flew recently, likely triggered by a promotion, but on short-distance flights.
-            """)
+            st.caption("Radar Chart showing the dominant characteristics (Centroids) of each cluster.")
+
+        with col2:
+            # 4. Interpretation
+            with st.expander("💡 Interpretation of Clusters", expanded=True):
+                st.markdown("""
+                Based on the LRFMC metrics shown in the charts above, we can categorize the 5 clusters as follows:
+                
+                *   **Cluster 1 (Low-Value Infrequent Flyers):** 
+                    *   **Characteristics:** Moderate frequency and mileage, but short membership history and low recency.
+                    *   **Insight:** They contribute the least value compared to other groups.
+                
+                *   **Cluster 2 (New & Low-Engagement):** 
+                    *   **Characteristics:** **High Recency** (flew recently), but very low on all other metrics (Mileage, Frequency, Duration).
+                    *   **Insight:** Likely new customers who just took their first flight.
+                
+                *   **Cluster 3 (High-Value Frequent Flyers):** 
+                    *   **Characteristics:** **High Frequency (F) & Mileage (M)**.
+                    *   **Insight:** These are the top revenue generators, though they haven't flown recently (Low R), posing a potential churn risk.
+                
+                *   **Cluster 4 (Established Loyal Members):** 
+                    *   **Characteristics:** **Highest Membership Length (L)**.
+                    *   **Insight:** Long-term members with consistent, average behavior across other metrics. The "Steady" base.
+                
+                *   **Cluster 5 (Discount-Seeking Recent Flyers):** 
+                    *   **Characteristics:** **Highest Discount (C)** and High Recency (R).
+                    *   **Insight:** Price-sensitive customers who flew recently, likely triggered by a promotion, but on short-distance flights.
+                """)
         
         st.divider()
 
         st.header("Cluster Profiling & Recommendations")
     
-        # 1. THE SUMMARY TABLE (Based on your image)
+        # 1. THE SUMMARY TABLE
         st.subheader("LRFMC Value Composition per Cluster")
         
-        # Create the dataframe manually to match the image
         summary_data = {
             "Cluster": ["Cluster 1", "Cluster 2", "Cluster 3", "Cluster 4", "Cluster 5"],
             "High Value": ["", "R", "F, M", "L", "C, R"],
@@ -706,7 +705,6 @@ elif st.session_state.selected_page == "Project 2":
         }
         df_summary = pd.DataFrame(summary_data)
         
-        # Display nicely
         st.table(df_summary)
         
         # 2. INTERPRETATION & RECOMMENDATION TABS
@@ -809,7 +807,7 @@ elif st.session_state.selected_page == "Project 2":
                 """)
 
 # ==========================
-# PAGE: PROJECT 3 (SENTIMENT ANALYSIS)
+# PROJECT 3 (SENTIMENT ANALYSIS)
 # ==========================
 elif st.session_state.selected_page == "Project 3":
     st.title("🗣️ Indonesian Sentiment Analysis (SMSA)")
@@ -851,14 +849,13 @@ elif st.session_state.selected_page == "Project 3":
                 chart_data.columns = ['Sentiment', 'Count'] # Rename for Axis Labels
                 
                 # 2. Create Interactive Chart (Altair)
-                # We define a color scale from Green (#28B463) to Teal (#17A589) to Blue (#2E86C1)
                 chart = alt.Chart(chart_data).mark_bar().encode(
                     x=alt.X('Sentiment', axis=alt.Axis(title='Sentiment Class')), # Custom X Label
                     y=alt.Y('Count', axis=alt.Axis(title='Total Count')),         # Custom Y Label
                     tooltip=['Sentiment', 'Count'], # Show info on hover
                     color=alt.Color(
                         'Sentiment', 
-                        scale=alt.Scale(range=['#28B463', '#2E86C1', '#1ABC9C']), # Green, Blue, Teal
+                        scale=alt.Scale(range=["#F25C38", '#2E86C1', "#19C09F"]), # Red, Blue, Teal
                         legend=None # Hide side legend since X-axis explains it
                     )
                 ).properties(height=350) # Set chart height
@@ -977,7 +974,7 @@ elif st.session_state.selected_page == "Project 3":
                 "Support": "{:.0f}"
             }),
             use_container_width=True,
-            hide_index=True # Hides the 0,1,2 index numbers for a cleaner look
+            hide_index=True # Hides the 0,1,2 index numbers
         )
 
         # --- B. Images (Dynamic based on prefix) ---
@@ -1009,14 +1006,61 @@ elif st.session_state.selected_page == "Project 3":
         # -------------------------------------------------------
         # 3. FINAL VERDICT
         # -------------------------------------------------------
-        st.header("🏆 Final Verdict")
-        try:
-            st.image("other_projects_data/project_3_sentiment/final_comparison.png", use_container_width=True)
-        except:
-            st.error("Image 'final_comparison.png' not found.")
-            
+        st.subheader("🏆 Final Verdict")
+        
+        # 1. Prepare the Data
+        final_data = pd.DataFrame({
+            "Model": ["TF-IDF Base", "TF-IDF Tuned", "GloVe Base", "GloVe Tuned", "Word2Vec Base", "Word2Vec Tuned"],
+            "Test Accuracy": [0.798, 0.778, 0.622, 0.680, 0.612, 0.598]
+        })
+
+        # 2. Create the Chart
+        sort_order = ["TF-IDF Base", "TF-IDF Tuned", "GloVe Base", "GloVe Tuned", "Word2Vec Base", "Word2Vec Tuned"]
+
+        # Base chart definition
+        base = alt.Chart(final_data).encode(
+            x=alt.X('Model', sort=sort_order, axis=alt.Axis(labelAngle=0, title='Model Trials')),
+            y=alt.Y('Test Accuracy', scale=alt.Scale(domain=[0, 1]), title='Test Accuracy Score'),
+            tooltip=['Model', alt.Tooltip('Test Accuracy', format='.3f')]
+        )
+
+        # The Bars
+        bars = base.mark_bar(color='#347093').encode()
+
+        # The Text Labels (Numbers on top of bars)
+        text = base.mark_text(
+            align='center',
+            baseline='bottom',
+            dy=-5,  # Shift text up slightly
+            color='white'  # Text color (will appear if outside bar, but let's stick to standard)
+        ).encode(
+            text=alt.Text('Test Accuracy', format='.3f'),
+            color=alt.value('white') # If bar is dark, white text looks good inside, or use black above
+        )
+        
+        # Make text readable (Black text above the bar)
+        text_labels = base.mark_text(
+            align='center',
+            baseline='bottom',
+            dy=-5
+        ).encode(
+            text=alt.Text('Test Accuracy', format='.3f')
+        )
+
+        # Combine Bars + Labels
+        final_chart = (bars + text_labels).properties(
+            title="Final Model Comparison",
+            height=400
+        )
+
+        st.altair_chart(final_chart, use_container_width=True)
+
+        # 3. Conclusion Text
         st.info("""
-        **Conclusion:** TF-IDF (Base) achieved the highest accuracy (**79.8%**), proving to be the most robust method for this dataset size, outperforming more complex embeddings like GloVe and Word2Vec.
+        **Conclusion:** 
+        *   **TF-IDF Base** achieved the highest accuracy (**0.798**), proving that for this specific dataset size and vocabulary, simpler frequency-based vectors outperformed complex embeddings.
+        *   Interestingly, **Tuning** slightly reduced accuracy for TF-IDF and Word2Vec, suggesting potential overfitting during the tuning process on the validation set.
+        *   **GloVe Tuned** showed a significant improvement over its Base version (+5.8%), but still could not match the TF-IDF baseline.
         """)
 
     # --- TAB 3: LIVE PREDICTION ---
